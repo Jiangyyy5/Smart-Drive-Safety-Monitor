@@ -1,0 +1,147 @@
+.page-scroll { height: 100vh; }
+.container { padding: 20rpx; }
+
+/* 用户信息卡 */
+.user-card {
+  display: flex; align-items: center; gap: 24rpx;
+  background: #1f2937; border-radius: 16rpx;
+  padding: 40rpx 32rpx; margin-bottom: 24rpx;
+}
+.user-avatar {
+  width: 100rpx; height: 100rpx; background: #374151; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx; flex-shrink: 0;
+}
+.user-info { display: flex; flex-direction: column; gap: 8rpx; }
+.user-phone { font-size: 36rpx; font-weight: 700; color: #f9fafb; }
+.user-status { font-size: 26rpx; color: #10b981; }
+.user-status.off { color: #6b7280; }
+
+/* 菜单 */
+.menu-section {
+  background: #1f2937; border-radius: 16rpx;
+  padding: 8rpx 0; margin-bottom: 24rpx;
+}
+.section-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20rpx 28rpx;
+}
+.section-label { font-size: 30rpx; font-weight: 600; color: #f9fafb; }
+.section-add { font-size: 28rpx; color: #60a5fa; }
+
+.menu-item {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 28rpx;
+  border-bottom: 1rpx solid #1f2937;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-icon { font-size: 36rpx; flex-shrink: 0; }
+.menu-label { font-size: 30rpx; color: #f9fafb; flex: 1; }
+.menu-val { font-size: 26rpx; color: #6b7280; }
+.menu-arrow { font-size: 32rpx; color: #6b7280; flex-shrink: 0; }
+
+/* 家庭成员列表 */
+.member-list { padding: 0 28rpx 16rpx; }
+.member-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20rpx 0; border-bottom: 1rpx solid #1f2937;
+}
+.member-item:last-child { border-bottom: none; }
+.member-info { display: flex; align-items: center; gap: 12rpx; }
+.member-name { font-size: 30rpx; color: #f9fafb; }
+.member-relation {
+  font-size: 24rpx; color: #9ca3af;
+  background: #374151; padding: 4rpx 14rpx; border-radius: 12rpx;
+}
+.member-right { display: flex; align-items: center; gap: 16rpx; }
+.member-phone { font-size: 24rpx; color: #6b7280; }
+.member-delete { font-size: 24rpx; color: #ef4444; }
+.member-empty { padding: 32rpx 28rpx; }
+.empty-hint { font-size: 26rpx; color: #6b7280; }
+
+/* 退出按钮 */
+.logout-section { padding: 20rpx 0 40rpx; }
+.btn-logout {
+  width: 100%; height: 96rpx; background: transparent;
+  border: 2rpx solid #ef4444; color: #ef4444;
+  font-size: 32rpx; font-weight: 600; border-radius: 14rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ===== 弹窗通用 ===== */
+.dialog-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.dialog-box {
+  width: 600rpx; background: #1f2937; border-radius: 20rpx;
+  padding: 40rpx; box-sizing: border-box;
+}
+.dialog-title {
+  font-size: 34rpx; font-weight: 700; color: #f9fafb;
+  text-align: center; display: block; margin-bottom: 10rpx;
+}
+.dialog-sub {
+  font-size: 24rpx; color: #6b7280; text-align: center;
+  display: block; margin-bottom: 32rpx;
+}
+.dialog-hint {
+  font-size: 22rpx; color: #6b7280; text-align: center;
+  display: block; margin-top: 16rpx; margin-bottom: 8rpx;
+}
+.dialog-form { display: flex; flex-direction: column; gap: 20rpx; margin-bottom: 32rpx; }
+.dialog-input {
+  width: 100%; height: 84rpx; background: #111827; border-radius: 10rpx;
+  padding: 0 20rpx; font-size: 30rpx; color: #f9fafb;
+  box-sizing: border-box;
+}
+.dialog-btns { display: flex; gap: 20rpx; }
+.dialog-btn {
+  flex: 1; height: 84rpx; border-radius: 12rpx;
+  font-size: 30rpx; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.dialog-btn.cancel { background: #374151; color: #d1d5db; }
+.dialog-btn.confirm { background: #3b82f6; color: white; }
+
+/* ===== 手机绑定弹窗 ===== */
+.phone-input-row {
+  display: flex; align-items: center; gap: 16rpx;
+  background: #111827; border-radius: 10rpx; padding: 0 20rpx;
+  height: 88rpx; margin-bottom: 20rpx;
+}
+.phone-prefix {
+  font-size: 30rpx; color: #9ca3af; flex-shrink: 0;
+  padding-right: 16rpx; border-right: 1rpx solid #374151;
+}
+.phone-input {
+  flex: 1; height: 100%; font-size: 30rpx; color: #f9fafb;
+}
+.code-row {
+  display: flex; align-items: center; gap: 16rpx;
+}
+.code-input {
+  flex: 1; height: 88rpx; background: #111827; border-radius: 10rpx;
+  padding: 0 20rpx; font-size: 30rpx; color: #f9fafb;
+}
+.code-btn {
+  width: 180rpx; height: 88rpx; background: #3b82f6; color: white;
+  border-radius: 10rpx; font-size: 24rpx; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; white-space: nowrap;
+}
+.code-btn.counting { background: #374151; color: #9ca3af; }
+
+/* ===== 家庭成员关系picker ===== */
+.dialog-picker { }
+.picker-display {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; height: 84rpx; background: #111827; border-radius: 10rpx;
+  padding: 0 20rpx; box-sizing: border-box;
+}
+.picker-display text { font-size: 30rpx; color: #f9fafb; }
+.picker-value { font-size: 30rpx; color: #f9fafb; }
+.picker-placeholder { font-size: 30rpx; color: #6b7280 !important; }
+.picker-arrow { font-size: 24rpx; color: #6b7280; }

@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/dashboard/dashboard",
+    "pages/camera/camera",
+    "pages/alarms/alarms",
+    "pages/history/history",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#111827",
+    "navigationBarTitleText": "驾驶安全监测",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#3b82f6",
+    "backgroundColor": "#111827",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "仪表盘",
+        "iconPath": "static/tab-dashboard.png",
+        "selectedIconPath": "static/tab-dashboard-active.png"
+      },
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "实时画面",
+        "iconPath": "static/tab-camera.png",
+        "selectedIconPath": "static/tab-camera-active.png"
+      },
+      {
+        "pagePath": "pages/alarms/alarms",
+        "text": "报警记录",
+        "iconPath": "static/tab-alarm.png",
+        "selectedIconPath": "static/tab-alarm-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史记录",
+        "iconPath": "static/tab-history.png",
+        "selectedIconPath": "static/tab-history-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/tab-profile.png",
+        "selectedIconPath": "static/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

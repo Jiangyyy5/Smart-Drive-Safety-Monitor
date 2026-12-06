@@ -1,0 +1,107 @@
+<!-- 仪表盘主页 -->
+<view class="container">
+  <!-- 顶部状态条：点击跳转实时画面 -->
+  <view class="status-bar" style="border-left: 6rpx solid {{driverColor}}" bindtap="goCamera">
+    <view class="status-bar-left">
+      <text class="status-bar-icon">{{driverState === 'neutral' ? '✅' : driverState === 'distraction' ? '⚠️' : driverState === 'cellphone' ? '📱' : driverState === 'microsleep' ? '😴' : driverState === 'noface' ? '👀' : '😴'}}</text>
+      <text class="status-bar-text" style="color: {{driverColor}}">{{driverMessage}}</text>
+    </view>
+    <view class="status-bar-right">
+      <text class="status-badge {{systemOn ? 'badge-on' : 'badge-off'}}">{{systemOn ? '运行中' : '已关闭'}}</text>
+      <text class="status-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 连接状态指示 -->
+  <view class="conn-indicator" wx:if="{{mqttStatusText || connectionMode === 'mqtt' || connectionMode === 'connecting'}}">
+    <text class="conn-dot {{connectionMode === 'mqtt' ? 'conn-mqtt' : connectionMode === 'connecting' ? 'conn-connecting' : 'conn-http'}}"></text>
+    <text class="conn-text">{{mqttStatusText || 'MQTT 云连接'}}</text>
+    <text class="conn-error" wx:if="{{mqttErrorText}}" bindtap="onConnTap"> 详情</text>
+  </view>
+
+  <!-- 传感器数据 -->
+  <view class="card sensor-section">
+    <text class="section-title">📊 环境监测</text>
+    <view class="sensor-row">
+      <view class="sensor-item">
+        <text class="sensor-icon">🌡️</text>
+        <text class="sensor-val">{{temperature}}°C</text>
+        <text class="sensor-label">温度</text>
+      </view>
+      <view class="sensor-item">
+        <text class="sensor-icon">💧</text>
+        <text class="sensor-val">{{humidity}}%</text>
+        <text class="sensor-label">湿度</text>
+      </view>
+      <view class="sensor-item">
+        <text class="sensor-icon">🫁</text>
+        <text class="sensor-val">{{co2}}</text>
+        <text class="sensor-label">CO₂ ppm</text>
+      </view>
+      <view class="sensor-item">
+        <text class="sensor-icon">💡</text>
+        <text class="sensor-val">{{lightValue}}</text>
+        <text class="sensor-label">{{isNight ? '夜晚' : '白天'}}</text>
+      </view>
+    </view>
+    <text class="night-tip" wx:if="{{isNight && systemOn}}">🌙 夜晚驾驶模式</text>
+  </view>
+
+  <!-- 驾驶评分：有历史评分时显示汇总，没历史评分时显示占位 -->
+  <view class="card score-card">
+    <text class="section-title">🏆 {{hasScore ? '上次驾驶评分' : '驾驶评分'}}</text>
+
+    <!-- 有历史评分 -->
+    <block wx:if="{{hasScore}}">
+      <view class="score-main">
+        <view class="score-circle" style="background: conic-gradient(#10b981 0deg, #10b981 {{scoreTotal * 3.6}}deg, #1f2937 {{scoreTotal * 3.6}}deg);">
+          <text class="score-num">{{scoreTotal}}</text>
+          <text class="score-unit">分</text>
+        </view>
+        <view class="score-details">
+          <view class="score-row">
+            <text class="score-label"><text class="score-dot" style="color:#10b981;">●</text> 注意力均值</text>
+            <view class="score-bar-bg"><view class="score-bar-fill" style="width: {{scoreAttention}}%; background: #10b981;"></view></view>
+            <text class="score-val">{{scoreAttention}}</text>
+          </view>
+          <view class="score-row">
+            <text class="score-label"><text class="score-dot" style="color:#3b82f6;">●</text> 头部稳定性</text>
+            <view class="score-bar-bg"><view class="score-bar-fill" style="width: {{scoreHead}}%; background: #3b82f6;"></view></view>
+            <text class="score-val">{{scoreHead}}</text>
+          </view>
+          <view class="score-row">
+            <text class="score-label"><text class="score-dot" style="color:#f59e0b;">●</text> 疲劳程度</text>
+            <view class="score-bar-bg"><view class="score-bar-fill" style="width: {{scoreFatigue}}%; background: #f59e0b;"></view></view>
+            <text class="score-val">{{scoreFatigue}}</text>
+          </view>
+        </view>
+      </view>
+      <text class="score-hint">基于眨眼频率、头部偏转、异常行为等综合评估</text>
+    </block>
+
+    <!-- 正在驾驶中，还没结束 -->
+    <view class="score-placeholder" wx:else>
+      <text class="score-place-icon">🚗</text>
+      <text class="score-place-text">监测中</text>
+      <text class="score-place-sub">本次驾驶结束后将自动生成评分</text>
+      <view class="score-place-bar"><view class="score-place-bar-inner"></view></view>
+    </view>
+
+    <view class="score-history-btn" bindtap="goHistory">
+      <text>📋 历史记录</text>
+      <text class="history-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-btn" bindtap="goCamera">
+      <text class="action-icon">📷</text>
+      <text class="action-text">查看实时画面</text>
+    </view>
+    <navigator class="action-btn" url="/pages/alarms/alarms" open-type="switchTab">
+      <text class="action-icon">🔔</text>
+      <text class="action-text">报警记录</text>
+    </navigator>
+  </view>
+</view>

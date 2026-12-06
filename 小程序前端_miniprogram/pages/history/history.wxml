@@ -1,0 +1,54 @@
+<!-- 驾驶历史记录 -->
+<scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="container">
+    <text class="page-title">📋 驾驶记录</text>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && historyList.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无驾驶记录</text>
+      <text class="empty-sub">完成一次驾驶后将自动生成评分</text>
+    </view>内是否有儿童滞留！详情请打开微信”行驻智守“小程序查看~
+
+    <!-- 历史列表 -->
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-item card" wx:for="{{historyList}}" wx:key="id">
+        <view class="history-top">
+          <view class="history-info">
+            <text class="history-date">{{item.date}}</text>
+            <text class="history-time">{{item.time}} · {{item.duration}}</text>
+          </view>
+          <view class="history-score-wrap">
+            <text class="history-score" style="color: {{item.total >= 90 ? '#10b981' : item.total >= 70 ? '#f59e0b' : '#ef4444'}}">{{item.total}}</text>
+            <text class="history-unit">分</text>
+          </view>
+        </view>
+        <view class="history-details">
+          <view class="hdetail-item">
+            <text class="hdetail-label">注意力</text>
+            <view class="hdetail-bar"><view class="hdetail-fill" style="width:{{item.attention}}%; background:#10b981;"></view></view>
+            <text class="hdetail-val">{{item.attention}}</text>
+          </view>
+          <view class="hdetail-item">
+            <text class="hdetail-label">眼睑闭合度</text>
+            <view class="hdetail-bar"><view class="hdetail-fill" style="width:{{item.head}}%; background:#3b82f6;"></view></view>
+            <text class="hdetail-val">{{item.head}}</text>
+          </view>
+          <view class="hdetail-item">
+            <text class="hdetail-label">疲劳状态</text>
+            <view class="hdetail-bar"><view class="hdetail-fill" style="width:{{item.fatigue}}%; background:#f59e0b;"></view></view>
+            <text class="hdetail-val">{{item.fatigue}}</text>
+          </view>
+        </view>
+        <view class="history-footer">
+          <text class="hdetail-events">⚠️ {{item.events}} 次异常事件</text>
+          <text class="hdetail-label-tag" style="background: {{item.total >= 90 ? '#065f46' : item.total >= 70 ? '#78350f' : '#7f1d1d'}}; color: {{item.total >= 90 ? '#10b981' : item.total >= 70 ? '#f59e0b' : '#ef4444'}};">
+            {{item.total >= 90 ? '优秀' : item.total >= 70 ? '良好' : '需改进'}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-safe"></view>
+  </view>
+</scroll-view>

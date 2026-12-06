@@ -1,0 +1,81 @@
+<!-- 个人中心 -->
+<scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="container">
+
+    <!-- 用户信息卡 -->
+    <view class="user-card">
+      <view class="user-avatar">👤</view>
+      <view class="user-info">
+        <text class="user-phone">{{phoneDisplay}}</text>
+        <text class="user-status" wx:if="{{isLoggedIn}}"> 已登录</text>
+        <text class="user-status off" wx:else>⏸️ 未登录</text>
+      </view>
+    </view>
+
+
+    <!-- 家庭成员 -->
+    <view class="menu-section">
+      <view class="section-header">
+        <text class="section-label">👨‍👩‍👧 家庭成员</text>
+        <text class="section-add" bindtap="onAddMember">+ 添加</text>
+      </view>
+
+      <view class="member-list" wx:if="{{familyMembers.length > 0}}">
+        <view class="member-item" wx:for="{{familyMembers}}" wx:key="id">
+          <view class="member-info">
+            <text class="member-name">{{item.name}}</text>
+            <text class="member-relation">{{item.relation}}</text>
+          </view>
+          <view class="member-right">
+            <text class="member-phone">{{item.phone}}</text>
+            <text class="member-delete" data-id="{{item.id}}" bindtap="onDeleteMember">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="member-empty" wx:else>
+        <text class="empty-hint">暂无家庭成员，点击上方添加</text>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="menu-section">
+      <view class="menu-item" bindtap="onAbout">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-label">关于我们</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-section" wx:if="{{isLoggedIn}}">
+      <button class="btn-logout" bindtap="onLogout">退出登录</button>
+    </view>
+
+  </view>
+</scroll-view>
+
+
+<!-- ===== 添加家庭成员弹窗 ===== -->
+<view class="dialog-mask" wx:if="{{showFamilyDialog}}" catchtap="onCancelAddMember">
+  <view class="dialog-box" catchtap="noop">
+    <text class="dialog-title">添加家庭成员</text>
+    <view class="dialog-form">
+      <input class="dialog-input" placeholder="姓名" value="{{newMember.name}}" bindinput="onMemberNameInput" catchtap="noop" />
+
+      <!-- 关系：picker下拉选择 -->
+      <picker class="dialog-picker" mode="selector" range="{{relationOpts}}" value="{{relationIndex}}" bindchange="onRelationChange">
+        <view class="picker-display">
+          <text class="{{newMember.relation ? 'picker-value' : 'picker-placeholder'}}">{{newMember.relation || '关系'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+
+      <input class="dialog-input" type="number" maxlength="11" placeholder="手机号（选填）" value="{{newMember.phone}}" bindinput="onMemberPhoneInput" catchtap="noop" />
+    </view>
+    <view class="dialog-btns">
+      <button class="dialog-btn cancel" bindtap="onCancelAddMember">取消</button>
+      <button class="dialog-btn confirm" bindtap="onConfirmAddMember">确定</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能驾驶安全监测系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ================================================================
+     未连接 → 全屏眨眼动画
+     ================================================================ -->
+<div id="disconnected-view" class="fullscreen-eye">
+    <canvas id="eye-canvas"></canvas>
+    <p class="disconnected-hint">系统初始化中...</p>
+</div>
+
+<!-- ================================================================
+     已连接 → 仪表盘界面
+     ================================================================ -->
+<div id="connected-view" class="container hidden">
+
+    <header class="topbar">
+        <span class="topbar-title">智能驾驶安全监测系统</span>
+        <span id="sys-badge" class="sys-badge off">系统关闭</span>
+    </header>
+
+    <main class="main-area">
+
+        <!-- ===== 左侧：状态区 ===== -->
+        <section class="panel status-area">
+
+            <div id="camera-view" class="camera-view">
+                <img id="video-feed" src="/api/video_feed" alt="摄像头画面" />
+                <span class="cam-label">实时监控画面</span>
+            </div>
+
+            <div id="standby-view" class="standby-view hidden">
+                <div class="eye-box">
+                    <canvas id="eye-canvas-small"></canvas>
+                </div>
+                <div class="standby-label">未检测到人脸</div>
+                <div class="standby-sub">请正对摄像头</div>
+            </div>
+
+            <div id="active-view" class="active-view hidden">
+                <div id="state-icon" class="state-icon"></div>
+                <div id="state-title" class="state-desc">正常驾驶</div>
+                <div id="state-msg" class="state-tip">请保持安全车速</div>
+                <div id="night-banner" class="night-banner hidden">
+                    夜间模式 · 请注意驾驶安全
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== 右侧：环境数据 ===== -->
+        <section class="panel data-area">
+            <div class="data-title">环境监测</div>
+            <div class="data-grid">
+
+                <div class="data-card">
+                    <div class="data-icon">&#127777;</div>
+                    <div class="data-label">温度</div>
+                    <div class="data-value" id="temp-value">--</div>
+                    <div class="data-unit">°C</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon">&#128167;</div>
+                    <div class="data-label">湿度</div>
+                    <div class="data-value" id="hum-value">--</div>
+                    <div class="data-unit">%</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon">&#9729;</div>
+                    <div class="data-label">CO2 浓度</div>
+                    <div class="data-value" id="co2-value">--</div>
+                    <div class="data-unit">PPM</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon">&#9728;</div>
+                    <div class="data-label">光照强度</div>
+                    <div class="data-value" id="light-value">--</div>
+                    <div class="data-unit" id="light-label">--</div>
+                </div>
+
+            </div>
+
+            <div class="led-row">
+                <span>指示灯</span>
+                <span id="led-dot" class="led-dot off"></span>
+                <span id="led-text">熄灭</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bottombar">
+        <span id="conn-status">等待连接...</span>
+        <span id="clock">--</span>
+    </footer>
+</div>
+
+<!-- ================================================================
+     儿童滞留报警弹窗
+     ================================================================ -->
+<div id="alarm-overlay" class="alarm-overlay hidden">
+    <div class="alarm-box">
+        <div class="alarm-header">&#9888; 儿童滞留警报</div>
+        <div class="alarm-body" id="alarm-msg"></div>
+        <div class="alarm-data">
+            <span>温度 <b id="alarm-temp">--</b> °C</span>
+            <span>湿度 <b id="alarm-hum">--</b> %</span>
+            <span>CO2 <b id="alarm-co2">--</b> PPM</span>
+        </div>
+        <button id="alarm-close" onclick="dismissAlarm()">确认</button>
+    </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

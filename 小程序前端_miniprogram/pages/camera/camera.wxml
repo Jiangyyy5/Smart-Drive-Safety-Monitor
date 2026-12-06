@@ -1,0 +1,99 @@
+<!-- 实时画面页 -->
+<scroll-view class="page-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <!-- 摄像头 -->
+  <view class="video-card">
+    <view class="video-header">
+      <text class="video-title">📷 实时驾驶画面</text>
+    </view>
+
+    <view class="video-area" wx:if="{{isDemo}}">
+      <view class="demo-placeholder">
+        <text class="demo-icon">🚗</text>
+        <text class="demo-text">演示模式</text>
+        <text class="demo-sub">连接树莓派后可查看实时驾驶画面</text>
+      </view>
+    </view>
+
+    <block wx:else>
+      <view class="video-area">
+        <image class="video-feed {{front === 'A' ? 'show' : ''}}"
+               src="{{imgA}}" mode="aspectFit"
+               bindload="onImgALoad" binderror="onImageError" />
+        <image class="video-feed {{front === 'B' ? 'show' : ''}}"
+               src="{{imgB}}" mode="aspectFit"
+               bindload="onImgBLoad" binderror="onImageError" />
+      </view>
+      <view class="video-tip">
+        <text>📸 实时画面</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- ========== 驾驶状态大卡片 ========== -->
+  <view class="status-card" style="border-left-color: {{stateColor}};">
+    <view class="status-main">
+      <view class="status-left">
+        <text class="status-icon">{{stateIcon}}</text>
+        <view class="status-info">
+          <text class="status-label" style="color: {{stateColor}};">{{stateText}}</text>
+          <text class="status-hint">AI 实时检测中</text>
+        </view>
+      </view>
+      <view class="status-dot" style="background: {{stateColor}}; box-shadow: 0 0 12rpx {{stateColor}};"></view>
+    </view>
+  </view>
+
+  <!-- ========== 驾驶指标 ========== -->
+  <view class="metrics-card">
+    <text class="section-title">📊 驾驶指标</text>
+    <view class="metrics-row">
+      <view class="metric-item">
+        <view class="metric-ring" style="background: conic-gradient(#10b981 {{attention * 3.6}}deg, #374151 {{attention * 3.6}}deg);">
+          <text class="metric-val">{{attention}}</text>
+        </view>
+        <text class="metric-label">当前注意力</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-box">
+          <text class="metric-val">{{headAngle}}°</text>
+        </view>
+        <text class="metric-label">眼睑闭合度</text>
+      </view>
+      <view class="metric-item">
+        <view class="metric-box">
+          <text class="metric-val">{{drivingDuration}}</text>
+        </view>
+        <text class="metric-label">驾驶时长</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 近期事件 ========== -->
+  <view class="events-card">
+    <view class="events-header">
+      <text class="section-title">📋 近期事件</text>
+      <text class="events-count" wx:if="{{events.length}}">{{events.length}} 条</text>
+    </view>
+
+    <view wx:if="{{!events.length}}" class="events-empty">
+      <text class="empty-icon">✅</text>
+      <text class="empty-text">暂无异常事件，驾驶状态良好</text>
+    </view>
+
+    <view class="events-list" wx:else>
+      <view class="event-item"
+            wx:for="{{events}}"
+            wx:key="index"
+            wx:if="{{index < 8}}">
+        <view class="event-dot" style="background: {{item.color}};"></view>
+        <view class="event-body">
+          <text class="event-icon">{{item.icon}}</text>
+          <text class="event-text">{{item.text}}</text>
+        </view>
+        <text class="event-time">{{item.time}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-safe"></view>
+</scroll-view>

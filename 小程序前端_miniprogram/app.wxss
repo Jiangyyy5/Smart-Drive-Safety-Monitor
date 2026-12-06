@@ -1,0 +1,28 @@
+/* app.wxss - 全局样式 */
+page {
+  background-color: #0a0e17;
+  color: #e5e7eb;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.container {
+  padding: 20rpx;
+}
+.card {
+  background: #111827;
+  border-radius: 16rpx;
+  border: 1rpx solid #1f2937;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border-radius: 10rpx;
+  font-weight: 500;
+}
+.btn-danger {
+  background: #ef4444;
+  color: white;
+  border-radius: 10rpx;
+}

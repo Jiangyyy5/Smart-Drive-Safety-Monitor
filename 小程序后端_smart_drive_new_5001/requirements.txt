@@ -1,0 +1,31 @@
+# =============================================================================
+#  智能驾驶安全监测系统 — Python 依赖
+#  安装方式：pip install -r requirements.txt
+#  树莓派上建议在虚拟环境中安装
+# =============================================================================
+
+# Web 框架
+flask>=3.0
+flask-socketio>=5.3
+
+# YOLO 目标检测
+ultralytics>=8.0
+
+# 计算机视觉
+opencv-python>=4.8
+
+# 硬件控制（仅树莓派）
+RPi.GPIO
+smbus
+
+# 传感器驱动
+adafruit-circuitpython-dht
+
+# 串口通信（Air780 / CO2）
+pyserial>=3.5
+
+# MQTT 云中转
+paho-mqtt>=2.0
+
+# 可选：旧版 DHT 库（备选方案）
+# Adafruit_DHT

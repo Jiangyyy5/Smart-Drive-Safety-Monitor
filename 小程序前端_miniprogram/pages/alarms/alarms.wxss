@@ -1,0 +1,19 @@
+.container { padding: 20rpx; }
+.empty-state { text-align: center; padding: 200rpx 0; }
+.empty-icon { font-size: 100rpx; display: block; margin-bottom: 24rpx; }
+.empty-text { font-size: 36rpx; color: #9ca3af; display: block; }
+.empty-subtext { font-size: 28rpx; color: #6b7280; display: block; margin-top: 10rpx; }
+.alarm-item { margin-bottom: 24rpx; }
+.alarm-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16rpx;
+}
+.alarm-type { font-size: 34rpx; font-weight: 600; }
+.type-child { color: #ef4444; }
+.type-fatigue { color: #f59e0b; }
+.alarm-time { font-size: 26rpx; color: #6b7280; }
+.alarm-msg { font-size: 30rpx; color: #d1d5db; line-height: 1.6; display: block; margin-bottom: 16rpx; }
+.sms-status { font-size: 26rpx; }
+.sms-sent { color: #10b981; }
+.sms-no { color: #6b7280; }
+.loading-state { text-align: center; padding: 100rpx 0; color: #6b7280; font-size: 30rpx; }

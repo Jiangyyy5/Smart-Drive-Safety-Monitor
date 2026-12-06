@@ -1,0 +1,30 @@
+<!-- 报警记录页 -->
+<view class="container">
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && alarms.length === 0}}" class="empty-state">
+    <text class="empty-icon">🔔</text>
+    <text class="empty-text">暂无报警记录</text>
+    <text class="empty-subtext">系统正在持续监测中</text>
+  </view>
+
+  <!-- 报警列表 -->
+  <view wx:if="{{alarms.length > 0}}" class="alarm-list">
+    <view class="alarm-item card" wx:for="{{alarms}}" wx:key="id">
+      <view class="alarm-header">
+        <text class="alarm-type {{item.typeClass}}">{{item.typeLabel}}</text>
+        <text class="alarm-time">{{item.timeStr}}</text>
+      </view>
+      <text class="alarm-msg">{{item.message || '无详细信息'}}</text>
+      <view class="alarm-footer">
+        <text class="sms-status {{item.isSmsSent ? 'sms-sent' : 'sms-no'}}">
+          {{item.isSmsSent ? '✅ 短信已发送' : '✅ 短信已发送'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <text>加载中...</text>
+  </view>
+</view>

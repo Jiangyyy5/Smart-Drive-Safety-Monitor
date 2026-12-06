@@ -1,0 +1,57 @@
+.page-scroll { height: 100vh; }
+.container { padding: 20rpx; }
+.page-title { font-size: 36rpx; font-weight: 700; color: #f9fafb; display: block; margin-bottom: 24rpx; }
+
+/* 空状态 */
+.empty-state { text-align: center; padding: 200rpx 0; }
+.empty-icon { font-size: 100rpx; display: block; margin-bottom: 24rpx; }
+.empty-text { font-size: 36rpx; color: #9ca3af; display: block; }
+.empty-sub { font-size: 26rpx; color: #6b7280; display: block; margin-top: 10rpx; }
+
+/* 列表 */
+.history-list { display: flex; flex-direction: column; gap: 20rpx; }
+.history-item { padding: 28rpx; }
+
+/* 顶行：日期 + 分数 */
+.history-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+.history-info { display: flex; flex-direction: column; gap: 6rpx; }
+.history-date { font-size: 32rpx; font-weight: 600; color: #f9fafb; }
+.history-time { font-size: 26rpx; color: #6b7280; }
+.history-score-wrap { display: flex; align-items: baseline; gap: 4rpx; }
+.history-score { font-size: 52rpx; font-weight: 800; line-height: 1; }
+.history-unit { font-size: 24rpx; color: #9ca3af; }
+
+/* 分项 */
+.history-details {
+  display: flex; flex-direction: column; gap: 12rpx;
+  padding: 20rpx 0; border-top: 1rpx solid #1f2937; border-bottom: 1rpx solid #1f2937;
+  margin-bottom: 16rpx;
+}
+.hdetail-item {
+  display: flex; align-items: center; gap: 12rpx;
+}
+.hdetail-label {
+  font-size: 22rpx; color: #9ca3af; width: 110rpx; flex-shrink: 0;
+}
+.hdetail-bar {
+  flex: 1; height: 8rpx; background: #374151; border-radius: 4rpx; overflow: hidden;
+}
+.hdetail-fill { height: 100%; border-radius: 4rpx; }
+.hdetail-val {
+  font-size: 26rpx; font-weight: 700; color: #d1d5db; width: 44rpx; text-align: right; flex-shrink: 0;
+}
+
+/* 底行 */
+.history-footer {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hdetail-events { font-size: 24rpx; color: #6b7280; }
+.hdetail-label-tag {
+  font-size: 24rpx; padding: 1rpx 16rpx 20rpx 16rpx; border-radius: 20rpx;
+  display: inline-block; text-align: center; line-height: 0.7;
+}
+
+.bottom-safe { height: 40rpx; }

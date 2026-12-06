@@ -1,0 +1,158 @@
+/* 页面滚动 */
+.page-scroll { height: 100vh; padding: 20rpx 20rpx 0; box-sizing: border-box; }
+
+/* ===== 视频区域 ===== */
+.video-card { background: #111827; border-radius: 16rpx; overflow: hidden; margin-bottom: 20rpx; }
+.video-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx;
+}
+.video-title { font-size: 34rpx; font-weight: 600; color: #f9fafb; }
+.mode-switch { font-size: 28rpx; color: #60a5fa; }
+.video-area {
+  width: 100%; height: 500rpx; background: #000;
+  position: relative; overflow: hidden;
+}
+.video-feed {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+}
+.video-feed.show { opacity: 1; }
+.video-tip {
+  text-align: center; padding: 18rpx; font-size: 26rpx; color: #6b7280;
+}
+
+/* 演示占位 */
+.demo-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60rpx;
+}
+.demo-icon { font-size: 120rpx; margin-bottom: 24rpx; }
+.demo-text { font-size: 38rpx; color: #9ca3af; margin-bottom: 14rpx; }
+.demo-sub { font-size: 26rpx; color: #6b7280; }
+
+/* ===== 驾驶状态大卡片 ===== */
+.status-card {
+  background: #1f2937;
+  border-radius: 16rpx;
+  border-left: 8rpx solid;
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.status-main {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.status-left {
+  display: flex; align-items: center; gap: 24rpx;
+}
+.status-icon { font-size: 60rpx; }
+.status-info { display: flex; flex-direction: column; gap: 8rpx; }
+.status-label {
+  font-size: 40rpx; font-weight: 700;
+}
+.status-hint {
+  font-size: 26rpx; color: #6b7280;
+}
+.status-dot {
+  width: 24rpx; height: 24rpx; border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(1.6); }
+}
+
+/* ===== 驾驶指标 ===== */
+.metrics-card {
+  background: #1f2937; border-radius: 16rpx;
+  padding: 28rpx; margin-bottom: 20rpx;
+}
+.section-title {
+  font-size: 34rpx; font-weight: 600; color: #f9fafb;
+  margin-bottom: 24rpx; display: block;
+}
+.metrics-row {
+  display: flex; justify-content: space-around;
+}
+.metric-item {
+  display: flex; flex-direction: column; align-items: center; gap: 14rpx;
+}
+.metric-ring {
+  width: 120rpx; height: 120rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.metric-ring::after {
+  content: '';
+  width: 88rpx; height: 88rpx;
+  border-radius: 50%;
+  background: #1f2937;
+  position: absolute;
+}
+.metric-ring .metric-val {
+  position: relative; z-index: 1;
+  font-size: 34rpx; font-weight: 700; color: #f9fafb;
+}
+.metric-box {
+  width: 120rpx; height: 120rpx;
+  background: #374151; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.metric-box .metric-val {
+  font-size: 26rpx; font-weight: 600; color: #f9fafb;
+  text-align: center; line-height: 1.3;
+}
+.metric-label {
+  font-size: 26rpx; color: #9ca3af;
+}
+
+/* ===== 近期事件 ===== */
+.events-card {
+  background: #1f2937; border-radius: 16rpx;
+  padding: 28rpx; margin-bottom: 20rpx;
+}
+.events-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20rpx;
+}
+.events-header .section-title { margin-bottom: 0; }
+.events-count {
+  font-size: 26rpx; color: #6b7280;
+  background: #374151; padding: 6rpx 18rpx; border-radius: 20rpx;
+}
+.events-empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 40rpx 0;
+}
+.empty-icon { font-size: 56rpx; margin-bottom: 14rpx; }
+.empty-text { font-size: 28rpx; color: #6b7280; }
+
+.events-list {
+  display: flex; flex-direction: column; gap: 6rpx;
+}
+.event-item {
+  display: flex; align-items: center; gap: 18rpx;
+  padding: 18rpx 14rpx;
+  border-radius: 10rpx;
+  background: rgba(55, 65, 81, 0.3);
+}
+.event-dot {
+  width: 12rpx; height: 12rpx; border-radius: 50%; flex-shrink: 0;
+}
+.event-body {
+  flex: 1; display: flex; align-items: center; gap: 12rpx;
+  min-width: 0;
+}
+.event-icon { font-size: 32rpx; flex-shrink: 0; }
+.event-text {
+  font-size: 30rpx; color: #d1d5db;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.event-time {
+  font-size: 26rpx; color: #6b7280; flex-shrink: 0;
+  font-family: 'Courier New', monospace;
+}
+
+.bottom-safe { height: 40rpx; }
