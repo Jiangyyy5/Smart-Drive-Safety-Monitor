@@ -1,0 +1,305 @@
+/* ================================================================
+   智能驾驶安全监测系统 — 显示屏网页样式
+   设计为全屏显示在树莓派触控屏上（推荐 1024x600 或 1920x1080）
+   ================================================================ */
+
+/* ---- Reset & Base ---- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #0a0e17;
+    --panel-bg: #111827;
+    --text: #e5e7eb;
+    --text-dim: #9ca3af;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --white: #f9fafb;
+    --blue: #3b82f6;
+    --border: #1f2937;
+    --radius: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ---- Container ---- */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px;
+    gap: 12px;
+}
+
+/* ---- Header ---- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--panel-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.header h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.badge-off { background: #374151; color: var(--text-dim); }
+.badge-on  { background: #065f46; color: var(--green); }
+
+/* ---- Main Content ---- */
+.main-content {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-height: 0;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+}
+
+/* ---- Status Panel ---- */
+.status-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Standby: blinking eyes */
+.standby-view { text-align: center; }
+.standby-view.hidden { display: none; }
+
+.eye-container {
+    width: 280px;
+    height: 200px;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.eye-iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.standby-text {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.standby-subtext {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+/* Active driving state */
+.active-view { text-align: center; }
+.active-view.hidden { display: none; }
+
+.state-icon {
+    font-size: 4rem;
+    margin-bottom: 12px;
+}
+
+.state-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.state-message {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.night-warning {
+    background: #1e3a5f;
+    color: #60a5fa;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.night-warning.hidden { display: none; }
+
+/* System off view */
+.off-view { text-align: center; }
+.off-view.hidden { display: none; }
+
+.off-icon { font-size: 4rem; margin-bottom: 12px; }
+.off-view h2 { font-size: 1.5rem; color: var(--text-dim); margin-bottom: 8px; }
+.off-view p  { font-size: 0.9rem; color: #6b7280; }
+
+/* ---- Data Panel ---- */
+.data-panel {
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.data-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+}
+
+.sensor-card {
+    background: #1a1f2e;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.sensor-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.sensor-label { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 4px; }
+.sensor-value { font-size: 1.3rem; font-weight: 700; }
+.sensor-unit  { font-size: 0.7rem; color: var(--text-dim); font-weight: 400; }
+
+/* LED Indicator */
+.led-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.led-badge {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.led-off    { background: #374151; box-shadow: none; }
+.led-white  { background: #f9fafb; box-shadow: 0 0 10px rgba(249,250,251,0.5); }
+.led-green  { background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.6); }
+.led-yellow { background: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,0.6); }
+.led-red    { background: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.6); }
+
+/* ---- Footer ---- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    background: var(--panel-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+/* ---- Alarm Modal ---- */
+.alarm-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.alarm-modal.hidden { display: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.alarm-modal-content {
+    background: #1f0000;
+    border: 2px solid var(--red);
+    border-radius: 16px;
+    padding: 32px 40px;
+    text-align: center;
+    max-width: 420px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(239,68,68,0.3); }
+    50%      { box-shadow: 0 0 50px rgba(239,68,68,0.7); }
+}
+
+.alarm-icon { font-size: 4rem; margin-bottom: 12px; }
+
+.alarm-modal-content h2 {
+    color: var(--red);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.alarm-modal-content p {
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.alarm-sensor-data {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+#alarm-dismiss {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#alarm-dismiss:hover {
+    background: #dc2626;
+}

@@ -1,0 +1,263 @@
+/* ================================================================
+   智能驾驶安全监测系统 — 科技荧光雾霾蓝仪表盘
+   ================================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --panel: rgba(10, 25, 50, 0.82);
+    --border: rgba(80, 160, 240, 0.2);
+    --text: #dfe8f5;
+    --dim: #7a9ab8;
+    --green: #2ef27a;
+    --yellow: #f5c842;
+    --orange: #f97a3a;
+    --red: #ff4050;
+    --blue: #5cb8ff;
+}
+
+body {
+    font-family: 'Inter', 'SF Mono', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    /* 科技荧光雾霾蓝 */
+    background:
+        radial-gradient(ellipse 80% 60% at 30% 20%, rgba(50, 140, 220, 0.25), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 65% 60%, rgba(30, 160, 200, 0.2), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 50% 80%, rgba(20, 100, 180, 0.15), transparent 70%),
+        linear-gradient(185deg, #0b1b2e 0%, #0e2238 30%, #0c1e35 60%, #0b1d30 100%);
+    color: var(--text);
+    height: 100vh; overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+
+/* ================================================================
+   未连接 → 全屏眼睛
+   ================================================================ */
+.fullscreen-eye {
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: #0b0f1a;
+}
+.fullscreen-eye canvas {
+    width: min(80vw, 80vh, 480px);
+    height: min(80vw, 80vh, 480px);
+}
+.disconnected-hint {
+    margin-top: 28px;
+    font-size: 14px; letter-spacing: 3px;
+    color: rgba(100, 170, 230, 0.75);
+    animation: hint-pulse 2.5s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+    0%, 100% { opacity: 0.3; }
+    50%      { opacity: 0.85; }
+}
+
+/* ================================================================
+   已连接 → 仪表盘
+   ================================================================ */
+.container {
+    display: flex; flex-direction: column;
+    height: 100vh; padding: 10px 14px; gap: 8px;
+}
+
+/* ---- 顶栏 ---- */
+.topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 20px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px;
+    backdrop-filter: blur(12px);
+}
+.topbar-title { font-size: 15px; font-weight: 600; letter-spacing: 1.5px; }
+.sys-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    padding: 5px 14px; border-radius: 3px;
+}
+.sys-badge.off { background: rgba(100,130,160,0.12); color: var(--dim); border: 1px solid rgba(100,130,160,0.2); }
+.sys-badge.on  { background: rgba(46,242,122,0.07); color: var(--green); border: 1px solid rgba(46,242,122,0.18); }
+
+/* ---- 主体 ---- */
+.main-area {
+    display: flex; flex: 1; gap: 10px; min-height: 0;
+}
+.panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+    backdrop-filter: blur(12px);
+}
+
+/* ---- 左侧状态区 ---- */
+.status-area {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+}
+
+/* 摄像头 */
+.camera-view { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
+.camera-view.hidden { display: none; }
+.camera-view img {
+    width: 100%; height: calc(100% - 28px);
+    object-fit: contain; border-radius: 4px; background: #000;
+    border: 1px solid rgba(80,160,240,0.15);
+}
+.cam-label {
+    margin-top: 10px; font-size: 13px; letter-spacing: 3px;
+    color: rgba(100,170,230,0.65);
+}
+
+/* 待机眼睛 */
+.standby-view { text-align: center; }
+.standby-view.hidden { display: none; }
+.eye-box {
+    width: min(35vw, 300px); height: min(35vw, 300px);
+    margin: 0 auto 18px;
+}
+.eye-box canvas { width: 100%; height: 100%; display: block; }
+.standby-label {
+    font-size: 20px; font-weight: 700; letter-spacing: 2px;
+    color: #e8f0fa; margin-bottom: 6px;
+}
+.standby-sub { font-size: 13px; color: var(--dim); }
+
+/* 驾驶状态 */
+.active-view { text-align: center; }
+.active-view.hidden { display: none; }
+
+.state-icon { font-size: 72px; line-height: 1; margin-bottom: 8px; }
+
+.state-desc {
+    font-size: 24px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px;
+}
+.state-tip {
+    font-size: 15px; color: var(--dim); line-height: 1.5;
+    max-width: 440px; margin: 0 auto 16px;
+}
+.night-banner {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    color: #a0d0ff; background: rgba(60,150,240,0.08);
+    border: 1px solid rgba(60,150,240,0.2);
+    padding: 8px 22px; border-radius: 6px;
+}
+.night-banner.hidden { display: none; }
+
+/* ================================================================
+   右侧数据区
+   ================================================================ */
+.data-area {
+    width: 340px; display: flex; flex-direction: column;
+}
+.data-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    color: var(--dim); margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+.data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 1;
+}
+.data-card {
+    background: rgba(14, 28, 50, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 10px 16px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden; min-height: 0;
+}
+.data-card::before {
+    content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(100,180,240,0.35), transparent);
+}
+.data-icon {
+    font-size: 22px; line-height: 1; margin-bottom: 6px; opacity: 0.7;
+}
+.data-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    color: var(--dim); margin-bottom: 8px;
+}
+.data-value {
+    font-size: 40px; font-weight: 800; line-height: 1;
+    letter-spacing: -1px; margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+}
+#temp-value { color: #f97a3a; }
+#hum-value  { color: #5cb8ff; }
+#co2-value  { color: #a0d0f0; }
+#light-value{ color: #f5c842; }
+
+.data-unit {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px; color: var(--dim);
+}
+
+/* LED */
+.led-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; letter-spacing: 2px; color: var(--dim);
+}
+.led-dot { width: 14px; height: 14px; border-radius: 50%; }
+.led-dot.off    { background: #2a3748; }
+.led-dot.white  { background: #eaf0fc; box-shadow: 0 0 12px rgba(234,240,252,0.5); }
+.led-dot.green  { background: #2ef27a; box-shadow: 0 0 14px rgba(46,242,122,0.55); }
+.led-dot.yellow { background: #f5c842; box-shadow: 0 0 14px rgba(245,200,66,0.55); }
+.led-dot.red    { background: #ff4050; box-shadow: 0 0 16px rgba(255,64,80,0.65); animation: led-blink 0.6s ease-in-out infinite; }
+@keyframes led-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+}
+
+/* ---- 底栏 ---- */
+.bottombar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 20px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px; letter-spacing: 2px; color: var(--dim);
+    backdrop-filter: blur(12px);
+}
+
+/* ================================================================
+   报警弹窗
+   ================================================================ */
+.alarm-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,16,30,0.92);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999; backdrop-filter: blur(4px);
+}
+.alarm-overlay.hidden { display: none; }
+.alarm-box {
+    background: rgba(35,10,15,0.95);
+    border: 2px solid var(--red);
+    border-radius: 10px; padding: 36px 44px;
+    text-align: center; max-width: 460px;
+    animation: alarm-pulse 1.2s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+@keyframes alarm-pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(255,64,80,0.2); }
+    50%      { box-shadow: 0 0 80px rgba(255,64,80,0.5); }
+}
+.alarm-header {
+    font-size: 18px; font-weight: 800; letter-spacing: 3px;
+    color: var(--red); margin-bottom: 18px;
+}
+.alarm-body {
+    font-size: 16px; color: var(--text); line-height: 1.6; margin-bottom: 20px;
+}
+.alarm-data {
+    display: flex; justify-content: center; gap: 24px;
+    font-size: 13px; letter-spacing: 1px; color: var(--dim); margin-bottom: 24px;
+}
+.alarm-data b { color: var(--text); margin-left: 4px; font-size: 16px; }
+#alarm-close {
+    background: var(--red); color: #fff; border: none;
+    padding: 12px 36px; border-radius: 6px;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px; cursor: pointer;
+}
+#alarm-close:hover { background: #e03540; }

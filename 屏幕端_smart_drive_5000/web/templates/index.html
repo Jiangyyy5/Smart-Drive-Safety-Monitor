@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能驾驶安全监测系统</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+/* 驾驶评分 —— 卡片风格,与「环境监测」卡片保持一致 */
+.score-panel{
+    background: rgba(14,28,50,0.65);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 12px;
+    margin-bottom: 12px;
+    display:flex; align-items:center; gap:14px;
+    position:relative; overflow:hidden;
+    flex-shrink:0;                 /* 不被纵向压扁,防止圆环变扁/文字重叠 */
+}
+/* 右栏各块都不收缩,超出则整栏滚动(见 .data-area) */
+.data-area > .data-title, .led-row { flex-shrink:0; }
+.data-grid { flex-shrink:0; }
+.score-panel::before{content:'';position:absolute;top:0;left:20%;right:20%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(100,180,240,0.35),transparent);}
+.score-ring{position:relative;width:96px;height:96px;flex-shrink:0;}
+.score-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.score-ring .ring-bg{fill:none;stroke:rgba(80,160,240,0.12);stroke-width:9;}
+.score-ring .ring-arc{fill:none;stroke:var(--green);stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .5s ease,stroke .4s ease;}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-num{font-size:30px;font-weight:800;line-height:1;color:#eaf2fb;font-variant-numeric:tabular-nums;}
+.score-grade{font-size:10px;letter-spacing:2px;color:var(--dim);margin-top:3px;}
+.score-factors{flex:1;display:flex;flex-direction:column;gap:6px;}
+.fbar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--dim);}
+.fbar label{width:34px;flex-shrink:0;}
+.ftrack{flex:1;height:6px;border-radius:4px;background:rgba(80,160,240,0.12);overflow:hidden;}
+.ftrack i{display:block;height:100%;width:0%;border-radius:4px;
+    background:linear-gradient(90deg,#2ef27a,#f5c842,#ff4050);transition:width .4s ease;}
+/* 视频左上角状态角标 */
+#camera-view{position:relative;}
+.cam-status{
+    position:absolute; top:12px; left:12px; z-index:5;
+    padding:5px 16px; border-radius:20px;
+    font-size:13px; font-weight:700; letter-spacing:1px;
+    color:#2ef27a; border:1px solid #2ef27a;
+    background:rgba(6,16,30,0.72);
+}
+/* 防止右栏内容过高时页面底部被裁切:超出则右栏内部滚动 */
+.data-area{overflow-y:auto; min-height:0;}
+
+/* ===== 单指标详情界面 ===== */
+.detail-view{flex:1; display:flex; flex-direction:column; min-height:0;}
+.detail-view.hidden{display:none !important;}
+.detail-head{display:flex; align-items:center; justify-content:space-between;
+    padding-bottom:12px; margin-bottom:10px; border-bottom:1px solid var(--border);}
+.detail-head-left{display:flex; align-items:center; gap:10px;}
+.detail-icon{display:inline-flex; align-items:center;}
+.detail-title{font-size:20px; font-weight:700; letter-spacing:2px; color:var(--text);}
+.detail-hint{font-size:12px; letter-spacing:1px; color:var(--dim);}
+.detail-row{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:6px 2px 14px;}
+.detail-value{display:flex; align-items:baseline; gap:8px;}
+#detail-num{font-size:60px; font-weight:800; line-height:1; color:var(--green);
+    font-variant-numeric:tabular-nums;}
+.detail-unit{font-size:16px; font-weight:600; letter-spacing:2px; color:var(--dim);}
+.detail-stats{display:flex; gap:10px;}
+.detail-stats .stat{background:rgba(14,28,50,0.65); border:1px solid var(--border);
+    border-radius:8px; padding:8px 16px; display:flex; flex-direction:column; gap:3px; min-width:76px;}
+.detail-stats label{font-size:11px; color:var(--dim); letter-spacing:1px;}
+.detail-stats b{font-size:18px; font-weight:700; color:var(--text); font-variant-numeric:tabular-nums;}
+.detail-chart-wrap{flex:1; min-height:0; position:relative;
+    background:rgba(14,28,50,0.5); border:1px solid var(--border); border-radius:8px; padding:10px;}
+#detail-chart{width:100%; height:100%; display:block;}
+/* 矮屏(如树莓派触摸屏)自动压缩,保证整页不被裁切 */
+@media (max-height: 720px){
+    .panel{padding:12px;}
+    .data-title{margin-bottom:8px; padding-bottom:6px;}
+    .data-value{font-size:30px;}
+    .data-card{padding:10px 8px;}
+    .score-panel{padding:12px 10px;}
+    .score-ring{width:78px; height:78px;}
+    .score-num{font-size:24px;}
+    .container{padding:6px 10px; gap:6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     未连接 → 全屏眨眼动画
+     ================================================================ -->
+<div id="disconnected-view" class="fullscreen-eye">
+    <canvas id="eye-canvas"></canvas>
+    <p class="disconnected-hint">系统初始化中...</p>
+</div>
+
+<!-- ================================================================
+     已连接 → 仪表盘界面
+     ================================================================ -->
+<div id="connected-view" class="container hidden">
+
+    <header class="topbar">
+        <span class="topbar-title">智能驾驶安全监测系统</span>
+        <span id="sys-badge" class="sys-badge off">系统关闭</span>
+    </header>
+
+    <main class="main-area">
+
+        <!-- ===== 左侧：状态区 ===== -->
+        <section class="panel status-area">
+
+            <div id="camera-view" class="camera-view">
+                <div id="cam-status" class="cam-status">正常驾驶</div>
+                <img id="video-feed" src="/api/video_feed" alt="摄像头画面" />
+                <span class="cam-label">实时监控画面</span>
+            </div>
+
+            <div id="standby-view" class="standby-view hidden">
+                <div class="eye-box">
+                    <canvas id="eye-canvas-small"></canvas>
+                </div>
+                <div class="standby-label">未检测到人脸</div>
+                <div class="standby-sub">请正对摄像头</div>
+            </div>
+
+            <div id="active-view" class="active-view hidden">
+                <div id="state-icon" class="state-icon"></div>
+                <div id="state-title" class="state-desc">正常驾驶</div>
+                <div id="state-msg" class="state-tip">请保持安全车速</div>
+                <div id="night-banner" class="night-banner hidden">
+                    夜间模式 · 请注意驾驶安全
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== 右侧：评分 + 环境数据 ===== -->
+        <section class="panel data-area">
+
+            <div class="data-title">驾驶评分</div>
+            <div class="score-panel">
+                <div class="score-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                        <circle id="score-arc" class="ring-arc" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="score-center">
+                        <div id="score-num" class="score-num">--</div>
+                        <div id="score-grade" class="score-grade">评分</div>
+                    </div>
+                </div>
+                <div class="score-factors">
+                    <div class="fbar"><label>疲劳</label><div class="ftrack"><i id="f-fatigue"></i></div></div>
+                    <div class="fbar"><label>分心</label><div class="ftrack"><i id="f-distraction"></i></div></div>
+                    <div class="fbar"><label>行为</label><div class="ftrack"><i id="f-behavior"></i></div></div>
+                    <div class="fbar"><label>安全带</label><div class="ftrack"><i id="f-seatbelt"></i></div></div>
+                </div>
+            </div>
+
+            <div class="data-title">环境监测</div>
+            <div class="data-grid">
+
+                <div class="data-card">
+                    <div class="data-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></div>
+                    <div class="data-label">温度</div>
+                    <div class="data-value" id="temp-value">--</div>
+                    <div class="data-unit">°C</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5cb8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+                    <div class="data-label">湿度</div>
+                    <div class="data-value" id="hum-value">--</div>
+                    <div class="data-unit">%</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a0d0f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+                    <div class="data-label">CO2 浓度</div>
+                    <div class="data-value" id="co2-value">--</div>
+                    <div class="data-unit">PPM</div>
+                </div>
+
+                <div class="data-card">
+                    <div class="data-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f5c842" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></div>
+                    <div class="data-label">光照强度</div>
+                    <div class="data-value" id="light-value">--</div>
+                    <div class="data-unit" id="light-label">--</div>
+                </div>
+
+            </div>
+
+            <div class="led-row">
+                <span>指示灯</span>
+                <span id="led-dot" class="led-dot off"></span>
+                <span id="led-text">熄灭</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== 单指标详情界面(物理按钮切换) ===== -->
+    <section id="detail-view" class="panel detail-view hidden">
+        <div class="detail-head">
+            <div class="detail-head-left">
+                <span id="detail-icon" class="detail-icon"></span>
+                <span id="detail-title" class="detail-title">驾驶评分</span>
+            </div>
+            <span class="detail-hint">再次按下该按钮返回主界面</span>
+        </div>
+        <div class="detail-row">
+            <div class="detail-value">
+                <span id="detail-num">--</span>
+                <span id="detail-unit" class="detail-unit"></span>
+            </div>
+            <div class="detail-stats">
+                <div class="stat"><label>最高</label><b id="stat-max">--</b></div>
+                <div class="stat"><label>最低</label><b id="stat-min">--</b></div>
+                <div class="stat"><label>平均</label><b id="stat-avg">--</b></div>
+            </div>
+        </div>
+        <div class="detail-chart-wrap">
+            <canvas id="detail-chart"></canvas>
+        </div>
+    </section>
+
+    <footer class="bottombar">
+        <span id="conn-status">等待连接...</span>
+        <span id="clock">--</span>
+    </footer>
+</div>
+
+<!-- ================================================================
+     儿童滞留报警弹窗
+     ================================================================ -->
+<div id="alarm-overlay" class="alarm-overlay hidden">
+    <div class="alarm-box">
+        <div class="alarm-header">&#9888; 儿童滞留警报</div>
+        <div class="alarm-body" id="alarm-msg"></div>
+        <div class="alarm-data">
+            <span>温度 <b id="alarm-temp">--</b> °C</span>
+            <span>湿度 <b id="alarm-hum">--</b> %</span>
+            <span>CO2 <b id="alarm-co2">--</b> PPM</span>
+        </div>
+        <button id="alarm-close" onclick="dismissAlarm()">确认</button>
+    </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+<script>
+/* 驾驶评分渲染(独立轮询 /api/status,不依赖 main.js) */
+(function () {
+    const RING_C = 2 * Math.PI * 52;
+    const COLORS = { green: '#2ef27a', yellow: '#f5c842', orange: '#f97a3a', red: '#ff4050' };
+    function setBar(id, v) { const el = document.getElementById(id); if (el) el.style.width = Math.round((v || 0) * 100) + '%'; }
+    function render(d) {
+        const arc = document.getElementById('score-arc'), num = document.getElementById('score-num'), gr = document.getElementById('score-grade');
+        if (!arc || !num) return;
+        const s = d.driving_score;
+        if (s === undefined || s === null) { num.textContent = '--'; return; }
+        const col = COLORS[d.score_level] || COLORS.green;
+        num.textContent = s; num.style.color = col; arc.style.stroke = col;
+        arc.style.strokeDashoffset = RING_C * (1 - s / 100);
+        gr.textContent = '等级 ' + (d.grade || '-');
+        const f = d.score_factors || {};
+        setBar('f-fatigue', f.fatigue); setBar('f-distraction', f.distraction);
+        setBar('f-behavior', f.behavior); setBar('f-seatbelt', f.seatbelt);
+    }
+    setInterval(function () {
+        fetch('/api/status').then(r => r.json()).then(render).catch(() => {});
+    }, 1500);
+})();
+</script>
+</body>
+</html>
